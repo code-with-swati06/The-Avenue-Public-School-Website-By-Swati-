@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clubs | The Avenue Public School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+  /* ---- Clubs list only ---- */
+  .page-hero{position:relative;min-height:62vh;display:flex;align-items:flex-end;color:#fff;background:radial-gradient(circle at 80% 30%,var(--sea) 0%,var(--ink) 65%);overflow:hidden}
+  .page-hero .t{position:relative;z-index:1;padding:7.5rem clamp(1rem,6vw,5rem) 3.5rem;max-width:62rem}
+  .page-hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(3rem,9vw,7.5rem);line-height:1;letter-spacing:-.03em;overflow:hidden}
+  .page-hero h1 i{display:block;font-style:normal;transform:translateY(110%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+  .page-hero p{margin-top:1rem;font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.7rem);color:var(--marigold);opacity:0;animation:fade 1s .7s forwards}
+  .dots{position:absolute;inset:0;pointer-events:none}
+  .dots b{position:absolute;border-radius:50%;background:var(--marigold);opacity:.7;animation:bob 6s ease-in-out infinite}
+  .dots b:nth-child(1){width:16px;height:16px;right:10%;top:24%}
+  .dots b:nth-child(2){width:26px;height:26px;right:22%;top:55%;animation-delay:-2s;background:transparent;border:2px solid var(--marigold)}
+  .dots b:nth-child(3){width:10px;height:10px;right:34%;top:32%;animation-delay:-4s;background:var(--blush)}
+  .dots b:nth-child(4){width:14px;height:14px;right:6%;top:66%;animation-delay:-1s;background:var(--sea)}
+  .dots b:nth-child(5){width:20px;height:20px;right:44%;top:70%;animation-delay:-3s;background:transparent;border:2px solid var(--blush)}
+  @keyframes bob{50%{transform:translateY(-22px)}}
+  @keyframes rise{to{transform:none}}
+  @keyframes fade{to{opacity:1}}
+
+  .grid{max-width:1250px;margin:auto;padding:5rem clamp(1rem,4vw,3rem);display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .tile{position:relative;display:flex;align-items:flex-end;min-height:440px;border-radius:26px;overflow:hidden;background:var(--sea);color:#fff;text-decoration:none;box-shadow:0 18px 44px rgba(13,43,51,.22)}
+  .tile:nth-child(3n+2){margin-top:2.5rem}
+  .tile .bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+  .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(13,43,51,.95) 8%,rgba(13,43,51,.2) 65%)}
+  .tile:hover .bg{transform:scale(1.09)}
+  .tile .no{position:absolute;top:1.1rem;left:1.4rem;z-index:1;font-family:var(--serif);font-weight:800;font-size:2.6rem;line-height:1;color:var(--marigold)}
+  .tile .txt{position:relative;z-index:1;padding:1.6rem}
+  .tile h2{font-family:var(--serif);font-size:2rem;line-height:1.1}
+  .tile p{margin:.5rem 0 1rem;color:#d7e6e4;font-size:.98rem}
+  .tile .go{display:inline-block;font-weight:600;color:var(--marigold);transition:transform .3s}
+  .tile:hover .go{transform:translateX(6px)}
+
+  .back-home{max-width:1250px;margin:0 auto 5rem;padding:0 clamp(1rem,4vw,3rem)}
+  .back-home a{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:#fff;border-radius:22px;padding:2rem 2.2rem;text-decoration:none;font-family:var(--serif);font-size:1.6rem;transition:background .3s,color .3s}
+  .back-home a:hover{background:var(--marigold);color:var(--ink)}
+  .back-home small{display:block;font-family:var(--sans);font-size:.95rem;opacity:.8}
+
+  @media (max-width:980px){.grid{grid-template-columns:1fr 1fr}.tile:nth-child(3n+2){margin-top:0}}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}.tile{min-height:360px}}
+  @media (prefers-reduced-motion:reduce){.page-hero h1 i,.page-hero p{transform:none;opacity:1}.dots{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="index.html"><img src="Images/School%20logo.png" alt="School logo">T.A.P.S</a>
+  <button class="menu-btn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  <nav id="nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Aboutus.html">About Us</a></li>
+      <li><a href="OMAG.html">Mission and Goal</a></li>
+      <li><a href="AAA.html">Achievements</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="NCC.html">NCC</a></li>
+      <li><a href="Club.html" aria-current="page">Clubs</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="dots" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
+    <div class="t">
+      <h1><i>School Clubs</i></h1>
+      <p>Find something you love.</p>
+    </div>
+  </section>
+
+  <section class="grid">
+    <a class="tile" href="IT-club.html">
+      <div class="bg" style="background-image:url('Images/AI%202.jpg')"></div>
+      <span class="no" aria-hidden="true">01</span>
+      <div class="txt">
+        <h2>IT Club</h2>
+        <p>Enhancing coding skills, web development, and digital creativity among students.</p>
+        <span class="go">Show more <span aria-hidden="true">&rarr;</span></span>
+      </div>
+    </a>
+    <a class="tile" href="PA-club.html">
+      <div class="bg" style="background-image:url('Images/PA%201.jpg')"></div>
+      <span class="no" aria-hidden="true">02</span>
+      <div class="txt">
+        <h2>Performing Arts</h2>
+        <p>Encouraging talents in dance, drama, music, and stage performances.</p>
+        <span class="go">Show more <span aria-hidden="true">&rarr;</span></span>
+      </div>
+    </a>
+    <a class="tile" href="Eco-club.html">
+      <div class="bg" style="background-image:url('Images/ECO%201.jpeg')"></div>
+      <span class="no" aria-hidden="true">03</span>
+      <div class="txt">
+        <h2>Eco Club</h2>
+        <p>Promoting environmental awareness, sustainability, and green initiatives among students.</p>
+        <span class="go">Show more <span aria-hidden="true">&rarr;</span></span>
+      </div>
+    </a>
+    <a class="tile" href="AI-club.html">
+      <div class="bg" style="background-image:url('Images/AI%201.jpg')"></div>
+      <span class="no" aria-hidden="true">04</span>
+      <div class="txt">
+        <h2>AI Club</h2>
+        <p>Exploring Artificial Intelligence, machine learning, and future technologies.</p>
+        <span class="go">Show more <span aria-hidden="true">&rarr;</span></span>
+      </div>
+    </a>
+    <a class="tile" href="SP.html">
+      <div class="bg" style="background-image:url('Images/SP%2014.jpeg')"></div>
+      <span class="no" aria-hidden="true">05</span>
+      <div class="txt">
+        <h2>Sports Club</h2>
+        <p>Promoting fitness, teamwork, and excellence in various sports activities.</p>
+        <span class="go">Show more <span aria-hidden="true">&rarr;</span></span>
+      </div>
+    </a>
+    <a class="tile" href="GK-club.html">
+      <div class="bg" style="background-image:url('Images/GK%201.jpg')"></div>
+      <span class="no" aria-hidden="true">06</span>
+      <div class="txt">
+        <h2>GK Club</h2>
+        <p>Building awareness through quizzes, current affairs, and knowledge activities.</p>
+        <span class="go">Show more <span aria-hidden="true">&rarr;</span></span>
+      </div>
+    </a>
+  </section>
+
+  <div class="back-home">
+    <a href="index.html"><span><small>Back to</small>Home</span><span aria-hidden="true">&rarr;</span></a>
+  </div>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <h2>Visit or write to us</h2>
+      <p>G-Pocket, Ganga Nagar<br>Meerut, Uttar Pradesh 250001</p>
+      <p style="margin-top:.8rem">Phone: 0121-4000771 / 772<br>Email: <a href="mailto:info@tapsmrt.in">info@tapsmrt.in</a></p>
+    </div>
+    <div>
+      <h2>Follow us</h2>
+      <p><a href="https://www.instagram.com/taps_theavenuepublicschool/" target="_blank" rel="noopener">Instagram: taps_theavenuepublicschool</a></p>
+      <p><a href="https://www.facebook.com/taps.mrt/" target="_blank" rel="noopener">Facebook: taps.mrt</a></p>
+    </div>
+  </div>
+  <p class="credit">Made with &hearts; by Swati Biswas, 10th Agni</p>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

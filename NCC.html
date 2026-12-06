@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NCC | The Avenue Public School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="event.css">
+<style>
+  /* ---- NCC page only ---- */
+  .viewer{background:var(--ink)}
+  .viewer img{object-fit:contain}        /* show each photo in full, no cropping */
+
+  .ev-hero h1{font-size:clamp(4rem,16vw,12rem);letter-spacing:-.04em}
+  /* hero motion: slowly turning star + NCC-coloured bar that wipes in */
+  .star{position:absolute;right:-60px;top:50%;width:min(60vw,560px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none;animation:turn 60s linear infinite}
+  .star svg{width:100%;height:100%;fill:none;stroke:var(--marigold);stroke-width:.6;opacity:.45}
+  @keyframes turn{to{transform:translateY(-50%) rotate(360deg)}}
+  .bar{display:flex;width:0;height:8px;margin-top:1.4rem;border-radius:4px;overflow:hidden;animation:wipe 1.2s .9s cubic-bezier(.2,.8,.2,1) forwards}
+  .bar i{flex:1}
+  .bar i:nth-child(1){background:#c8102e}.bar i:nth-child(2){background:#5aa9e6}.bar i:nth-child(3){background:#1d3c8f}
+  @keyframes wipe{to{width:min(260px,60vw)}}
+  @media (prefers-reduced-motion:reduce){.bar{width:min(260px,60vw)}.star{animation:none}}
+
+
+  .band{padding:5rem clamp(1rem,6vw,5rem)}
+  .in{max-width:1100px;margin:auto}
+  .dark{background:var(--ink);color:#fff}
+  .blush{background:var(--blush);color:var(--ink)}
+  .kicker{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:var(--sea);margin-bottom:1rem}
+  .dark .kicker{color:var(--marigold)}
+  h2.t2{font-family:var(--serif);font-size:clamp(1.9rem,4vw,3.2rem);line-height:1.12;color:var(--ink);max-width:22ch}
+  .dark h2.t2{color:#fff}
+  .lead{font-family:var(--serif);font-size:clamp(1.3rem,2.4vw,1.9rem);line-height:1.5;color:var(--sea);max-width:50rem}
+
+  /* facts */
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem}
+  .fact{border-left:4px solid var(--marigold);padding:.4rem 0 .4rem 1.2rem}
+  .fact b{display:block;font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.1;color:var(--ink)}
+  .fact span{color:var(--sea)}
+
+  /* training */
+  .train{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem;list-style:none;counter-reset:t}
+  .train li{counter-increment:t;border:1.5px solid rgba(255,255,255,.22);border-radius:18px;padding:1.3rem 1.4rem;font-family:var(--serif);font-size:1.3rem;transition:background .3s,color .3s,border-color .3s,transform .3s}
+  .train li::before{content:counter(t,decimal-leading-zero);display:block;font-family:var(--sans);font-size:.85rem;font-weight:600;color:var(--marigold);margin-bottom:1.2rem;transition:color .3s}
+  .train li:hover{background:var(--marigold);color:var(--ink);border-color:var(--marigold);transform:translateY(-5px)}
+  .train li:hover::before{color:var(--ink)}
+  .note{margin-top:2rem;max-width:56ch;color:#cfe0de}
+
+  /* camps */
+  .camps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem}
+  .camp{background:#fff;border-radius:22px;padding:2rem 1.6rem 1.6rem;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;border-top:6px solid var(--sea);box-shadow:0 8px 24px rgba(13,43,51,.1);font-family:var(--serif);font-size:1.6rem;line-height:1.15;color:var(--ink);transition:transform .3s,border-color .3s}
+  .camp:hover{transform:translateY(-6px);border-color:var(--marigold)}
+  .perk{margin-top:1.2rem;display:flex;gap:1rem;align-items:center;background:var(--ink);color:#fff;border-radius:18px;padding:1.2rem 1.6rem}
+  .perk svg{flex:none;width:34px;height:34px;stroke:var(--marigold);fill:none;stroke-width:1.8}
+
+  /* leaders */
+  .people{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.4rem 0 2rem}
+  .people li{list-style:none;background:var(--ink);color:#fff;border-radius:999px;padding:.6rem 1.4rem;font-weight:500;transition:background .25s,color .25s,transform .25s}
+  .people li:hover{background:var(--marigold);color:var(--ink);transform:translateY(-3px)}
+  .people li.ano{background:var(--marigold);color:var(--ink);font-weight:600}
+  .sub3{font-weight:600;color:var(--sea);margin-top:1.6rem}
+
+  /* closing */
+  .closing{text-align:center}
+  .closing .big{font-family:var(--serif);font-weight:800;font-size:clamp(2.2rem,6vw,4.8rem);line-height:1.08;letter-spacing:-.02em}
+  .closing .big em{color:var(--sea);font-weight:400}
+  .closing p{max-width:44rem;margin:1.6rem auto 0}
+
+  @media (max-width:860px){
+    .facts,.train,.camps{grid-template-columns:1fr}
+    .train{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="index.html"><img src="Images/School%20logo.png" alt="School logo">T.A.P.S</a>
+  <button class="menu-btn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  <nav id="nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Aboutus.html">About Us</a></li>
+      <li><a href="OMAG.html">Mission and Goal</a></li>
+      <li><a href="AAA.html">Achievements</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="NCC.html" aria-current="page">NCC</a></li>
+      <li><a href="Club.html">Clubs</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="ev-hero">
+    <div class="star" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 3l6 14 15 1.5-11.5 10 3.5 15L24 36l-13 7.5 3.5-15L3 18.5 18 17z"/><path d="M24 12l3.5 8 8.5.8-6.5 5.6 2 8.5L24 30.5l-7.5 4.4 2-8.5L12 20.8l8.5-.8z"/></svg></div>
+    <div class="t">
+      <p class="eyebrow">Army Wing &middot; 71 UP Battalion</p>
+      <h1><i>NCC</i></h1>
+      <p class="sub">Discipline, service, unity.</p>
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="gal-wrap">
+    <div id="gallery" class="no-js-grid" tabindex="0" aria-label="NCC photo gallery">
+      <img src="Images/NCC1.jpg" alt="NCC cadets">
+      <img src="Images/NCC2.jpg" alt="NCC cadets">
+      <img src="Images/Ncc3.jpg" alt="NCC cadets">
+      <img src="Images/NCC4.jpg" alt="NCC cadets">
+      <img src="Images/NCC5.jpg" alt="NCC cadets">
+      <img src="Images/NCC6.jpg" alt="NCC cadets">
+      <img src="Images/NCC7.jpg" alt="NCC cadets">
+      <img src="Images/NCC8.jpg" alt="NCC cadets">
+      <img src="Images/NCC9.jpg" alt="NCC cadets">
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in">
+      <p class="kicker">About our NCC</p>
+      <p class="lead">Our school proudly has an NCC Army Wing under the 71 UP Battalion, guided by our ANO, Tushar Sir. Every year, around 35 to 40 students get the opportunity to join NCC and become part of this disciplined and respected unit.</p>
+      <div class="facts">
+        <div class="fact"><b>71 UP Battalion</b><span>Army Wing</span></div>
+        <div class="fact"><b>35 to 40 students</b><span>join every year</span></div>
+        <div class="fact"><b>Monday and Tuesday</b><span>parade days</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="in">
+      <p class="kicker">On the parade ground</p>
+      <h2 class="t2">What cadets train in</h2>
+      <ol class="train">
+        <li>Drill practice</li>
+        <li>Theory classes</li>
+        <li>Obstacle training</li>
+        <li>Health and hygiene sessions</li>
+        <li>Basic weapon training</li>
+        <li>Field battle exposure</li>
+      </ol>
+      <p class="note">The training gives students a real glimpse of military life while building confidence and teamwork.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in">
+      <p class="kicker">Beyond the school</p>
+      <h2 class="t2">Camps that teach the most</h2>
+      <p style="margin-top:1rem;max-width:50ch">Cadets also get chances to attend special camps, which are great learning experiences.</p>
+      <div class="camps">
+        <div class="camp">Republic Day Camp</div>
+        <div class="camp">TSC</div>
+        <div class="camp">Trekking camps</div>
+      </div>
+      <div class="perk">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18h32v22H8zM18 18v-6h12v6M8 28h32"/></svg>
+        <p>NCC even provides preference in certain government job opportunities.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band blush">
+    <div class="in">
+      <p class="kicker" style="color:var(--sea)">Leadership</p>
+      <h2 class="t2" style="color:var(--ink)">Led by cadets, guided by our ANO</h2>
+      <ul class="people">
+        <li class="ano">Tushar Sir &middot; ANO</li>
+        <li>Suraj</li>
+        <li>Pragya</li>
+        <li>Riya</li>
+        <li>Aditi</li>
+      </ul>
+      <p style="max-width:58ch">Our school’s NCC unit is well-known, and our cadets are considered among the best for their discipline and performance in extracurricular activities. The unit is currently led by senior cadets Suraj, Pragya, Riya, and Aditi, who inspire and guide others.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in closing">
+      <p class="big">More than uniforms<em> and parades.</em></p>
+      <p>NCC is not just about uniforms and parades, it helps shape students into responsible, confident, and disciplined individuals. It teaches leadership, punctuality, teamwork, and gives students a strong sense of responsibility towards the nation. Being a part of NCC truly helps in becoming a better and more confident person.</p>
+    </div>
+  </section>
+
+  <div class="more">
+    <a href="Club.html"><span><small>Next</small>Clubs</span><span aria-hidden="true">&rarr;</span></a>
+  </div>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <h2>Visit or write to us</h2>
+      <p>G-Pocket, Ganga Nagar<br>Meerut, Uttar Pradesh 250001</p>
+      <p style="margin-top:.8rem">Phone: 0121-4000771 / 772<br>Email: <a href="mailto:info@tapsmrt.in">info@tapsmrt.in</a></p>
+    </div>
+    <div>
+      <h2>Follow us</h2>
+      <p><a href="https://www.instagram.com/taps_theavenuepublicschool/" target="_blank" rel="noopener">Instagram: taps_theavenuepublicschool</a></p>
+      <p><a href="https://www.facebook.com/taps.mrt/" target="_blank" rel="noopener">Facebook: taps.mrt</a></p>
+    </div>
+  </div>
+  <p class="credit">Made with &hearts; by Swati Biswas, 10th Agni</p>
+</footer>
+
+<script src="site.js"></script>
+<script src="event.js"></script>
+</body>
+</html>

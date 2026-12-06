@@ -1,0 +1,56 @@
+/* Shared styles for the event detail pages (Prayukti, STEM, Sports Day) */
+.ev-hero{position:relative;min-height:62vh;display:flex;align-items:flex-end;color:#fff;background:radial-gradient(circle at 85% 25%,var(--sea) 0%,var(--ink) 65%);overflow:hidden}
+.ev-hero .t{position:relative;z-index:1;padding:7.5rem clamp(1rem,6vw,5rem) 3.5rem;max-width:70rem}
+.back{display:inline-flex;gap:.5rem;align-items:center;color:#cfe0de;text-decoration:none;font-weight:500;margin-bottom:1.4rem;opacity:0;animation:fade 1s .1s forwards;transition:color .2s}
+.back:hover{color:var(--marigold)}
+.ev-hero .eyebrow{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:var(--marigold);opacity:0;animation:fade 1s .2s forwards}
+.ev-hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(2.8rem,9vw,7.5rem);line-height:1;letter-spacing:-.03em;margin-top:.6rem;overflow:hidden}
+.ev-hero h1 i{display:block;font-style:normal;transform:translateY(110%);animation:rise 1s .25s cubic-bezier(.2,.8,.2,1) forwards}
+.ev-hero p.sub{margin-top:.8rem;font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.7rem);color:var(--marigold);opacity:0;animation:fade 1s .8s forwards}
+@keyframes rise{to{transform:none}}
+@keyframes fade{to{opacity:1}}
+
+/* gallery */
+.gal-wrap{max-width:1100px;margin:0 auto;padding:3rem clamp(1rem,5vw,3rem) 0}
+.viewer{position:relative;aspect-ratio:16/9;border-radius:26px;overflow:hidden;background:var(--ink);box-shadow:0 24px 60px rgba(13,43,51,.28)}
+.viewer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s}
+.viewer img.out{opacity:0}
+.viewer .count{position:absolute;left:1.2rem;bottom:1.1rem;background:rgba(13,43,51,.75);color:#fff;border-radius:999px;padding:.2rem .9rem;font-size:.9rem;font-weight:500}
+.viewer button{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:var(--marigold);color:var(--ink);font-size:1.5rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:transform .2s}
+.viewer button:hover{transform:translateY(-50%) scale(1.1)}
+.viewer .prev{left:1rem}.viewer .next{right:1rem}
+.thumbs{display:flex;gap:.6rem;overflow-x:auto;padding:1rem .2rem .6rem;scrollbar-width:thin}
+.thumbs button{flex:none;width:92px;height:62px;padding:0;border:3px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;opacity:.6;background:none;transition:opacity .2s,border-color .2s,transform .2s}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button:hover{opacity:1;transform:translateY(-3px)}
+.thumbs button[aria-current="true"]{opacity:1;border-color:var(--marigold)}
+.no-js-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.no-js-grid img{width:100%;border-radius:12px}
+
+/* about text */
+.ev-about{max-width:1100px;margin:auto;padding:4rem clamp(1rem,5vw,3rem) 2rem;display:grid;grid-template-columns:1fr 1.7fr;gap:3rem}
+.ev-about h2{font-family:var(--serif);font-size:clamp(1.8rem,3.2vw,2.6rem);line-height:1.12;color:var(--ink)}
+.ev-about p{font-family:var(--serif);font-size:clamp(1.15rem,1.8vw,1.4rem);line-height:1.6;color:var(--sea);max-width:60ch}
+.pill{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.4rem;background:var(--ink);color:#fff;border:0;font:inherit;font-weight:600;cursor:pointer;padding:.8rem 1.6rem;border-radius:999px;transition:background .25s,color .25s,transform .25s}
+.pill:hover{background:var(--marigold);color:var(--ink);transform:translateY(-3px)}
+
+.more{max-width:1100px;margin:2rem auto 5rem;padding:0 clamp(1rem,5vw,3rem)}
+.more a{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--ink);color:#fff;border-radius:22px;padding:2rem 2.2rem;text-decoration:none;font-family:var(--serif);font-size:1.6rem;transition:background .3s,color .3s}
+.more a:hover{background:var(--marigold);color:var(--ink)}
+.more small{display:block;font-family:var(--sans);font-size:.95rem;opacity:.8}
+
+dialog.video{border:0;border-radius:20px;padding:0;max-width:min(960px,94vw);width:100%;background:#000;overflow:hidden}
+dialog.video::backdrop{background:rgba(13,43,51,.8)}
+dialog.video video{display:block;width:100%;max-height:80vh}
+dialog.video .x{position:absolute;top:.7rem;right:.7rem;z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:var(--marigold);color:var(--ink);font-size:1.5rem;cursor:pointer}
+
+@media (max-width:860px){
+  .ev-about{grid-template-columns:1fr;gap:1rem}
+  .viewer{border-radius:18px}
+  .viewer button{width:40px;height:40px}
+  .thumbs button{width:72px;height:50px}
+}
+@media (prefers-reduced-motion:reduce){
+  .back,.ev-hero .eyebrow,.ev-hero p.sub{opacity:1}
+  .ev-hero h1 i{transform:none}
+}

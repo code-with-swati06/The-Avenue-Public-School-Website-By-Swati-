@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Mission and Goal | The Avenue Public School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+  /* ---- Mission page only ---- */
+  .page-hero{position:relative;min-height:80vh;display:flex;align-items:flex-end;color:#fff;background:radial-gradient(circle at 80% 25%,var(--sea) 0%,var(--ink) 65%);overflow:hidden}
+  .page-hero .t{position:relative;z-index:1;padding:8rem clamp(1rem,6vw,5rem) 4.5rem;max-width:70rem}
+  .eyebrow{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:var(--marigold);opacity:0;animation:fade 1s .1s forwards}
+  .page-hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(2.8rem,8vw,6.8rem);line-height:1;letter-spacing:-.02em;margin-top:.8rem}
+  .page-hero h1 span{display:block;overflow:hidden}
+  .page-hero h1 i{display:block;font-style:normal;transform:translateY(110%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+  .page-hero h1 span:nth-child(1) i{animation-delay:.2s}
+  .page-hero h1 span:nth-child(2) i{animation-delay:.45s;color:var(--marigold);font-weight:400;font-style:italic}
+  @keyframes rise{to{transform:none}}
+  @keyframes fade{to{opacity:1}}
+  /* roots growing under the headline */
+  .roots{position:absolute;left:0;bottom:0;width:100%;height:120px;opacity:.5}
+  .roots path{fill:none;stroke:var(--marigold);stroke-width:2;stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 3.5s .8s ease-out forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+
+  .band{padding:5.5rem clamp(1rem,6vw,5rem)}
+  .band .in{max-width:1100px;margin:auto}
+  .band.dark{background:var(--ink);color:#fff}
+  .band.blush{background:var(--blush);color:var(--ink)}
+  .kicker{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:var(--sea);margin-bottom:1rem}
+  .dark .kicker{color:var(--marigold)}
+  h2{font-family:var(--serif);font-size:clamp(1.9rem,4vw,3.2rem);line-height:1.12;color:var(--ink)}
+  .dark h2{color:#fff}
+
+  /* mission */
+  .statement{font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,2.1rem);line-height:1.45;color:var(--ink);max-width:52rem}
+  .statement em{color:var(--sea)}
+  .lead{max-width:52ch;margin-top:1.6rem;color:var(--text)}
+  .values{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3rem;list-style:none;counter-reset:v}
+  .values li{counter-increment:v;background:#fff;border-radius:20px;padding:1.5rem 1.3rem;box-shadow:0 6px 20px rgba(13,43,51,.08);font-family:var(--serif);font-size:1.35rem;line-height:1.2;color:var(--ink);transition:transform .3s,background .3s}
+  .values li::before{content:"0" counter(v);display:block;font-family:var(--sans);font-size:.85rem;font-weight:600;color:var(--sea);margin-bottom:1.6rem}
+  .values li:hover{transform:translateY(-6px);background:var(--marigold)}
+  .values li:hover::before{color:var(--ink)}
+  .trip{display:flex;gap:1.4rem;align-items:center;margin-top:1.2rem;background:var(--ink);color:#fff;border-radius:20px;padding:1.6rem 1.8rem}
+  .trip svg{flex:none;width:48px;height:48px;stroke:var(--marigold);fill:none;stroke-width:1.6}
+
+  /* education */
+  .edu{display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:center}
+  .edu blockquote{font-family:var(--serif);font-size:clamp(1.5rem,2.8vw,2.3rem);line-height:1.35}
+  .edu blockquote em{color:var(--marigold)}
+  .edu ol{list-style:none;display:grid;gap:1rem}
+  .edu li{display:flex;gap:1.2rem;align-items:center;padding:1.2rem 1.4rem;border:1.5px solid rgba(255,255,255,.22);border-radius:18px;transition:background .3s,color .3s,border-color .3s}
+  .edu li:hover{background:var(--marigold);color:var(--ink);border-color:var(--marigold)}
+  .edu li b{font-family:var(--serif);font-size:2rem;color:var(--marigold);transition:color .3s}
+  .edu li:hover b{color:var(--ink)}
+
+  /* co-ed */
+  .coed{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  .pair{position:relative;height:260px;max-width:420px;justify-self:center;width:100%}
+  .pair span{position:absolute;top:0;width:62%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:1.5rem;font-weight:600;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+  .pair span:first-child{left:0;background:var(--sea);color:#fff;justify-content:start;padding-left:16%}
+  .pair span:last-child{right:0;background:var(--marigold);color:var(--ink);justify-content:end;padding-right:16%;mix-blend-mode:multiply}
+  .pair:hover span:first-child{transform:translateX(-14px)}
+  .pair:hover span:last-child{transform:translateX(14px)}
+  .coed p{margin-top:1.2rem;max-width:44ch}
+
+  /* closing */
+  .closing{text-align:center}
+  .closing .big{font-family:var(--serif);font-weight:800;font-size:clamp(2.4rem,7vw,5.6rem);line-height:1.05;letter-spacing:-.02em}
+  .closing .big em{display:block;font-weight:400;color:var(--sea)}
+  .closing p{max-width:40rem;margin:1.6rem auto 0}
+
+  .next{max-width:1100px;margin:3rem auto 5rem;padding:0 clamp(1rem,6vw,3rem)}
+  .next a{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--ink);color:#fff;border-radius:22px;padding:2rem 2.2rem;text-decoration:none;font-family:var(--serif);font-size:1.6rem;transition:background .3s,color .3s}
+  .next a:hover{background:var(--marigold);color:var(--ink)}
+  .next small{display:block;font-family:var(--sans);font-size:.95rem;opacity:.8}
+
+  @media (max-width:860px){
+    .values{grid-template-columns:1fr 1fr}
+    .edu,.coed{grid-template-columns:1fr;gap:2.5rem}
+    .trip{flex-direction:column;align-items:flex-start}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .page-hero h1 i,.eyebrow{transform:none;opacity:1}
+    .roots path{stroke-dashoffset:0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="index.html"><img src="Images/School%20logo.png" alt="School logo">T.A.P.S</a>
+  <button class="menu-btn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  <nav id="nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Aboutus.html">About Us</a></li>
+      <li><a href="OMAG.html" aria-current="page">Mission and Goal</a></li>
+      <li><a href="AAA.html">Achievements</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="NCC.html">NCC</a></li>
+      <li><a href="Club.html">Clubs</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="page-hero">
+    <svg class="roots" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 110 C120 60 200 100 320 70 S520 30 640 80 S880 110 1000 60 S1150 40 1200 70"/>
+      <path d="M0 90 C150 110 260 40 400 80 S640 120 760 60 S1000 30 1200 100"/>
+    </svg>
+    <div class="t">
+      <p class="eyebrow">The Avenue Public School</p>
+      <h1><span><i>Our Mission</i></span><span><i>and Goal</i></span></h1>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in">
+      <p class="kicker">Our mission</p>
+      <p class="statement">To develop our students into <em>responsible, harmonious and integrated individuals</em> through ever evolving scholastic and co-scholastic activities.</p>
+      <p class="lead">Our school offers many activities to create a positive learning environment and develop sense of competitive spirit, diligence, creativity and team spirit.</p>
+
+      <ul class="values">
+        <li>Competitive spirit</li>
+        <li>Diligence</li>
+        <li>Creativity</li>
+        <li>Team spirit</li>
+      </ul>
+
+      <div class="trip">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 34V14h26v20M30 22h9l5 7v5H30M12 38a4 4 0 1 0 0-.01M36 38a4 4 0 1 0 0-.01"/></svg>
+        <p>The children are taken out frequently on educational and industrial sites for their direct exposure.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="in edu">
+      <div>
+        <p class="kicker">Why education matters</p>
+        <blockquote>Getting proper education is very necessary to get success and a happy life, <em>just like food is necessary for a healthy body.</em></blockquote>
+      </div>
+      <ol>
+        <li><b>1</b><span>Education develops the personality of the person</span></li>
+        <li><b>2</b><span>It provides physical and mental standard</span></li>
+        <li><b>3</b><span>It transforms the person's living status</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in coed">
+      <div>
+        <p class="kicker">For everyone</p>
+        <h2>Equal opportunities for girls and boys</h2>
+        <p>The Avenue Public School (TAPS) is a co-educational English medium school, that provides equal opportunities to both girls &amp; boys.</p>
+      </div>
+      <div class="pair" aria-hidden="true"><span>Girls</span><span>Boys</span></div>
+    </div>
+  </section>
+
+  <section class="band blush">
+    <div class="in closing">
+      <p class="big">Roots in our culture,<em>wings for the future.</em></p>
+      <p>TAPS prepares children for leadership. This is a modern educational institution based on the traditional Indian system of learning and teaching.</p>
+    </div>
+  </section>
+
+  <div class="next">
+    <a href="AAA.html"><span><small>Next</small>Achievements and Awards</span><span aria-hidden="true">&rarr;</span></a>
+  </div>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <h2>Visit or write to us</h2>
+      <p>G-Pocket, Ganga Nagar<br>Meerut, Uttar Pradesh 250001</p>
+      <p style="margin-top:.8rem">Phone: 0121-4000771 / 772<br>Email: <a href="mailto:info@tapsmrt.in">info@tapsmrt.in</a></p>
+    </div>
+    <div>
+      <h2>Follow us</h2>
+      <p><a href="https://www.instagram.com/taps_theavenuepublicschool/" target="_blank" rel="noopener">Instagram: taps_theavenuepublicschool</a></p>
+      <p><a href="https://www.facebook.com/taps.mrt/" target="_blank" rel="noopener">Facebook: taps.mrt</a></p>
+    </div>
+  </div>
+  <p class="credit">Made with &hearts; by Swati Biswas, 10th Agni</p>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

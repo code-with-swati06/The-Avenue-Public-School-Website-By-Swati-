@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Avenue Public School, Meerut</title>
+<meta name="description" content="The Avenue Public School (T.A.P.S), Ganga Nagar, Meerut. News, achievements, events, NCC and clubs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0d2b33;
+    --sea:#14505c;
+    --marigold:#f3a73b;
+    --blush:#f4d6cb;
+    --paper:#f1f6f5;
+    --text:#173238;
+    --serif:'Fraunces', Georgia, serif;
+    --sans:'Hanken Grotesk', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--text);background:var(--paper);line-height:1.65;font-size:1.05rem}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
+
+  /* ---------- Header ---------- */
+  header{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:.9rem clamp(1rem,4vw,3rem);transition:background .3s, box-shadow .3s}
+  header.solid{background:rgba(13,43,51,.94);backdrop-filter:blur(8px);box-shadow:0 2px 18px rgba(0,0,0,.25)}
+  .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:#fff;font-family:var(--serif);font-weight:600;font-size:1.25rem}
+  .brand img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
+  nav ul{display:flex;gap:1.6rem;list-style:none}
+  nav a{color:#e9f1f0;text-decoration:none;font-size:.95rem;font-weight:500;padding:.3rem 0;background:linear-gradient(var(--marigold),var(--marigold)) 0 100%/0 2px no-repeat;transition:background-size .3s}
+  nav a:hover{background-size:100% 2px}
+  .menu-btn{display:none;background:none;border:0;color:#fff;font-size:1.8rem;cursor:pointer}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;min-height:100vh;background:linear-gradient(rgba(13,43,51,.78),rgba(13,43,51,.9)), url("Images/school%20campus.jpg") center/cover;;color:#fff;display:grid;grid-template-columns:1fr;justify-items:center;text-align:center;align-items:center;gap:2rem;padding:7rem clamp(1rem,6vw,5rem) 4rem;overflow:hidden}
+.hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(2.6rem,6.5vw,5.4rem);line-height:1.02;letter-spacing:-.02em}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span i{display:block;font-style:normal;transform:translateY(110%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 span:nth-child(2) i{animation-delay:.15s}
+.hero h1 span:nth-child(3) i{animation-delay:.3s;color:var(--marigold);font-weight:400;font-style:italic}
+.hero p{max-width:30rem;margin:1.6rem auto 0;color:#cfe0de;opacity:0;animation:fade 1s .8s forwards}
+.hero .cta{display:inline-block;margin-top:2rem;background:var(--marigold);color:var(--ink);padding:.85rem 1.7rem;border-radius:999px;font-weight:600;text-decoration:none;opacity:0;animation:fade 1s 1s forwards;transition:transform .25s, box-shadow .25s}
+.hero .cta:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(243,167,59,.35)}
+@keyframes rise{to{transform:none}}
+@keyframes fade{to{opacity:1}}
+
+  /* Arched window (like a jharokha) holding the campus photo */
+  .arch{position:relative;justify-self:center;width:min(100%,430px);aspect-ratio:3/4;border-radius:999px 999px 18px 18px;overflow:hidden;border:6px solid rgba(255,255,255,.9);box-shadow:0 30px 70px rgba(0,0,0,.45);transform:translateY(60px);opacity:0;animation:archIn 1.3s .2s cubic-bezier(.2,.8,.2,1) forwards}
+  .arch img{width:100%;height:100%;object-fit:cover;animation:slowzoom 18s ease-in-out infinite alternate}
+  @keyframes archIn{to{transform:none;opacity:1}}
+  @keyframes slowzoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+
+  /* Drifting marigold petals */
+  .petals{position:absolute;inset:0;pointer-events:none}
+  .petals b{position:absolute;bottom:-30px;width:14px;height:20px;background:var(--marigold);border-radius:60% 0 60% 0;opacity:.0;animation:float linear infinite}
+  @keyframes float{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.55}100%{transform:translateY(-110vh) translateX(60px) rotate(360deg);opacity:0}}
+
+  /* ---------- News story ---------- */
+  .story{padding:6rem clamp(1rem,6vw,5rem);display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1300px;margin:auto}
+  .story h2,.explore h2{font-family:var(--serif);font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;color:var(--ink);margin-bottom:1.2rem}
+  .story .lead{font-family:var(--serif);font-size:1.35rem;line-height:1.5;color:var(--sea);border-left:4px solid var(--marigold);padding-left:1.2rem;margin-bottom:1.4rem}
+  .story details summary{cursor:pointer;font-weight:600;color:var(--sea);margin:.4rem 0 1rem}
+  .story details p{margin-bottom:1rem;max-width:60ch}
+  .stack{position:relative;height:520px}
+  .stack figure{position:absolute;width:62%;background:#fff;padding:10px 10px 38px;box-shadow:0 14px 34px rgba(13,43,51,.25);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .stack figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+  .stack figure:nth-child(1){left:0;top:30px;transform:rotate(-7deg)}
+  .stack figure:nth-child(2){left:30%;top:0;transform:rotate(4deg);z-index:2}
+  .stack figure:nth-child(3){left:14%;top:190px;transform:rotate(-2deg);z-index:3}
+  .stack:hover figure:nth-child(1){transform:rotate(-12deg) translateX(-24px)}
+  .stack:hover figure:nth-child(2){transform:rotate(9deg) translateX(24px)}
+  .stack:hover figure:nth-child(3){transform:rotate(0) translateY(14px)}
+
+  /* ---------- Explore ---------- */
+  .explore{background:var(--ink);color:#fff;padding:6rem clamp(1rem,6vw,5rem)}
+  .explore h2{color:#fff}
+  .explore .sub{color:#b9d0cd;max-width:34rem;margin-bottom:3rem}
+  .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:1.2rem;max-width:1300px;margin:auto}
+  .tile{grid-column:span 2;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:230px;padding:1.6rem;border-radius:22px;text-decoration:none;color:#fff;overflow:hidden;background:var(--sea);transition:transform .35s, background .35s}
+  .tile:nth-child(1),.tile:nth-child(4){grid-column:span 3}
+  .tile:nth-child(2){background:#1b6a78}
+  .tile:nth-child(3){background:#0f3f49}
+  .tile:nth-child(5){background:#1b6a78}
+  .tile:hover{transform:translateY(-6px);background:var(--marigold);color:var(--ink)}
+  .tile svg{position:absolute;top:1.4rem;right:1.4rem;width:46px;height:46px;stroke:currentColor;fill:none;stroke-width:1.6;opacity:.85;transition:transform .5s}
+  .tile:hover svg{transform:rotate(12deg) scale(1.15)}
+  .tile h3{font-family:var(--serif);font-size:1.6rem;line-height:1.15}
+  .tile p{font-size:.95rem;opacity:.85;margin-top:.3rem}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--blush);padding:4rem clamp(1rem,6vw,5rem) 2rem;color:var(--ink)}
+  .foot{max-width:1300px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr;gap:2rem}
+  footer h2{font-family:var(--serif);font-size:2rem;margin-bottom:.8rem}
+  footer a{font-weight:600}
+  .credit{text-align:center;margin-top:3rem;font-size:.9rem;opacity:.8}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:860px){
+    .menu-btn{display:block}
+    nav{position:fixed;inset:0 0 0 auto;width:75%;max-width:320px;background:var(--ink);padding:5rem 2rem;transform:translateX(100%);transition:transform .35s}
+    nav.open{transform:none}
+    nav ul{flex-direction:column;gap:1.4rem}
+    .hero,.story,.foot{grid-template-columns:1fr}
+    .hero{padding-top:6.5rem}
+    .arch{width:min(80%,340px)}
+    .stack{height:460px}
+    .tiles{grid-template-columns:1fr}
+    .tile,.tile:nth-child(1),.tile:nth-child(4){grid-column:auto}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .hero h1 span i,.arch,.hero p,.hero .cta{transform:none;opacity:1}
+    .petals{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <a class="brand" href="index.html"><img src="Images/School%20logo.png" alt="School logo">T.A.P.S</a>
+  <button class="menu-btn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  <nav id="nav">
+    <ul>
+      <li><a href="Aboutus.html">About Us</a></li>
+      <li><a href="OMAG.html">Mission and Goal</a></li>
+      <li><a href="AAA.html">Achievements</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="NCC.html">NCC</a></li>
+      <li><a href="Club.html">Clubs</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="petals" aria-hidden="true"></div>
+    <div>
+      <h1>
+        <span><i>Welcome to</i></span>
+        <span><i>The Avenue</i></span>
+        <span><i>Public School</i></span>
+      </h1>
+      <p>A school in Ganga Nagar, Meerut, where students learn, lead and make the city proud.</p>
+      <a class="cta" href="#news">Read our latest news</a>
+    </div>
+  </section>
+
+  <section class="story" id="news">
+    <div>
+      <h2>A poem for Captain Vikram Batra took Rudrakshi to Rashtrapati Bhavan</h2>
+      <p class="lead">Rudrakshi Gupta of Class 8 Prithvi is the only student from Meerut invited to the President's House to receive her Veer Gatha 5.0 award.</p>
+      <details>
+        <summary>Read the full story</summary>
+        <p>Rudrakshi Gupta, a student of Class 8th Prithvi, has brought immense pride to her school and city with her remarkable achievement. She wrote a touching and inspiring poem titled “The Lion of Kargil”, dedicated to the brave soldier Captain Vikram Batra. Through her simple and heartfelt words, Rudrakshi beautifully expressed the courage, sacrifice, and patriotism of a true hero.</p>
+        <p>Her poem highlights how Captain Batra fearlessly fought for the nation and became a symbol of bravery and determination. She showed great understanding in portraying that real heroes never truly leave us, as their legacy continues to inspire generations.</p>
+        <p>Rudrakshi’s achievement became even more special as she was selected among the Top 100 winners of Veer Gatha 5.0, a prestigious national-level competition. She was invited to receive her award and medals, which is a proud and memorable moment. What makes her accomplishment truly exceptional is that she is the only student from Meerut to be selected and invited to the President’s House (Rashtrapati Bhavan) to receive this honor.</p>
+        <p>Her success is an inspiration for all students to dream big, work hard, and express their thoughts with confidence and creativity. We heartily congratulate Rudrakshi Gupta on this outstanding achievement and wish her many more successes in the future.</p>
+      </details>
+    </div>
+    <div class="stack" aria-label="Photos of Rudrakshi Gupta">
+      <figure><img src="Images/Rudrakshi%20Gupta.jpg" alt="Rudrakshi Gupta" loading="lazy"></figure>
+      <figure><img src="Images/Rudrakshi Gupta3.jpg" alt="Rudrakshi Gupta receiving her award" loading="lazy"></figure>
+      <figure><img src="Images/Rudrakshi Gupta2.jpeg" alt="Rudrakshi Gupta with her medals" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="explore">
+    <h2>Find your way around</h2>
+    <p class="sub">Everything about life at T.A.P.S, from the classroom to the parade ground.</p>
+    <div class="tiles">
+      <a class="tile" href="Aboutus.html">
+        <svg viewBox="0 0 48 48"><path d="M6 40V20L24 8l18 12v20M16 40V28h16v12"/></svg>
+        <h3>About Us</h3><p>Our story and our people</p>
+      </a>
+      <a class="tile" href="OMAG.html">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="8"/><circle cx="24" cy="24" r="2"/></svg>
+        <h3>Our Mission and Goal</h3><p>What we work towards</p>
+      </a>
+      <a class="tile" href="AAA.html">
+        <svg viewBox="0 0 48 48"><path d="M14 6h20v12a10 10 0 0 1-20 0zM24 28v8M16 42h16M14 10H6c0 8 3 11 8 11M34 10h8c0 8-3 11-8 11"/></svg>
+        <h3>Achievements and Awards</h3><p>Students who made us proud</p>
+      </a>
+      <a class="tile" href="events.html">
+        <svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="32" rx="4"/><path d="M6 20h36M16 6v8M32 6v8"/></svg>
+        <h3>Events</h3><p>What is happening on campus</p>
+      </a>
+      <a class="tile" href="NCC.html">
+        <svg viewBox="0 0 48 48"><path d="M24 5l5 12 13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1z"/></svg>
+        <h3>NCC</h3><p>Discipline, service, unity</p>
+      </a>
+      <a class="tile" href="Club.html">
+        <svg viewBox="0 0 48 48"><circle cx="16" cy="18" r="6"/><circle cx="34" cy="18" r="6"/><path d="M4 40c0-8 5-12 12-12s12 4 12 12M24 40c0-7 4-12 10-12s10 4 10 12"/></svg>
+        <h3>Clubs</h3><p>Find something you love</p>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <h2>Visit or write to us</h2>
+      <p>G-Pocket, Ganga Nagar<br>Meerut, Uttar Pradesh 250001</p>
+      <p style="margin-top:.8rem">Phone: 0121-4000771 / 772<br>Email: <a href="https://mail.google.com/mail/u/0/#sent?compose=GTvVlcSGMhhpwJlHqKXgWJfVpPrDKcjCpKtCZqvfsXKhztDjzKpKTntcBscqzjhLLpZpLMSwpXLbX">info@tapsmrt.in</a></p>
+    </div>
+    <div>
+      <h2>Follow us</h2>
+      <p><a href="https://www.instagram.com/taps_theavenuepublicschool/" target="_blank" rel="noopener">Instagram: taps_theavenuepublicschool</a></p>
+      <p><a href="https://www.facebook.com/taps.mrt/" target="_blank" rel="noopener">Facebook: taps.mrt</a></p>
+    </div>
+  </div>
+  <p class="credit">Made with &hearts; by Swati Biswas, 10th Agni</p>
+</footer>
+
+<script>
+  // Solid header after scrolling
+  const header = document.querySelector('header');
+  addEventListener('scroll', () => header.classList.toggle('solid', scrollY > 40), {passive:true});
+
+  // Mobile menu
+  const btn = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
+  btn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  nav.addEventListener('click', e => { if (e.target.tagName === 'A') nav.classList.remove('open'); });
+
+  // Drifting petals
+  const box = document.querySelector('.petals');
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement('b');
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = 12 + Math.random() * 14 + 's';
+    p.style.animationDelay = Math.random() * 12 + 's';
+    p.style.transform = 'scale(' + (0.6 + Math.random() * 0.9) + ')';
+    box.appendChild(p);
+  }
+</script>
+</body>
+</html>

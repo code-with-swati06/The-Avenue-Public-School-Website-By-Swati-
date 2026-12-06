@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sports Day | The Avenue Public School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="event.css">
+</head>
+<body>
+
+<header>
+  <a class="brand" href="index.html"><img src="Images/School%20logo.png" alt="School logo">T.A.P.S</a>
+  <button class="menu-btn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  <nav id="nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Aboutus.html">About Us</a></li>
+      <li><a href="OMAG.html">Mission and Goal</a></li>
+      <li><a href="AAA.html">Achievements</a></li>
+      <li><a href="events.html" aria-current="page">Events</a></li>
+      <li><a href="NCC.html">NCC</a></li>
+      <li><a href="Club.html">Clubs</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="ev-hero">
+    <div class="t">
+      <a class="back" href="events.html"><span aria-hidden="true">&larr;</span> Back to events</a>
+      <p class="eyebrow">Held at school</p>
+      <h1><i>Sports Day</i></h1>
+      <p class="sub">Compete, perform, celebrate.</p>
+    </div>
+  </section>
+
+  <section class="gal-wrap">
+    <div id="gallery" class="no-js-grid" tabindex="0" aria-label="Photo gallery">
+      <img src="Images/SP%201.JPG" alt="Sports Day">
+      <img src="Images/J%201.JPG" alt="Sports Day">
+      <img src="Images/SP%202.JPG" alt="Sports Day">
+      <img src="Images/J%202.JPG" alt="Sports Day">
+      <img src="Images/SP%203.JPG" alt="Sports Day">
+      <img src="Images/J%203.JPG" alt="Sports Day">
+      <img src="Images/SP%204.JPG" alt="Sports Day">
+      <img src="Images/J%204.JPG" alt="Sports Day">
+      <img src="Images/SP%205.JPG" alt="Sports Day">
+      <img src="Images/J%205.JPG" alt="Sports Day">
+      <img src="Images/SP%206.JPG" alt="Sports Day">
+      <img src="Images/SP 7.JPG" alt="Sports Day">
+      <img src="Images/J%206.JPG" alt="Sports Day">
+      <img src="Images/SP%207.JPG" alt="Sports Day">
+      <img src="Images/J%207.JPG" alt="Sports Day">
+      <img src="Images/SP%208.JPG" alt="Sports Day">
+      <img src="Images/J%208.JPG" alt="Sports Day">
+      <img src="Images/SP%209.JPG" alt="Sports Day">
+      <img src="Images/J%209.JPG" alt="Sports Day">
+      <img src="Images/SP%2010.JPG" alt="Sports Day">
+      <img src="Images/J%2010.JPG" alt="Sports Day">
+      <img src="Images/SP%2011.JPG" alt="Sports Day">
+      <img src="Images/SP%2012.JPG" alt="Sports Day">
+      <img src="Images/SP%2013.JPG" alt="Sports Day">
+    </div>
+  </section>
+
+  <section class="ev-about">
+    <h2>About Sports Day</h2>
+    <div>
+      <p>Sports Day is one of the most energetic and exciting events of the year at T.A.P.S, where students step onto the field to compete, perform and celebrate the spirit of sportsmanship. From thrilling track and field races to team competitions, the day is packed with action and enthusiasm. Students train hard in the weeks leading up to the event, giving their best on the ground while their classmates cheer them on. It is not just about winning — it is about teamwork, determination and the joy of giving your all. Sports Day reminds every student that athletics and physical fitness are just as important as academics.</p>
+      <button class="pill" id="watch" type="button">&#9654; Watch the Sports Day 2025 video</button>
+    </div>
+  </section>
+
+  <div class="more">
+    <a href="events.html"><span><small>Back to</small>All events</span><span aria-hidden="true">&rarr;</span></a>
+  </div>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <h2>Visit or write to us</h2>
+      <p>G-Pocket, Ganga Nagar<br>Meerut, Uttar Pradesh 250001</p>
+      <p style="margin-top:.8rem">Phone: 0121-4000771 / 772<br>Email: <a href="mailto:info@tapsmrt.in">info@tapsmrt.in</a></p>
+    </div>
+    <div>
+      <h2>Follow us</h2>
+      <p><a href="https://www.instagram.com/taps_theavenuepublicschool/" target="_blank" rel="noopener">Instagram: taps_theavenuepublicschool</a></p>
+      <p><a href="https://www.facebook.com/taps.mrt/" target="_blank" rel="noopener">Facebook: taps.mrt</a></p>
+    </div>
+  </div>
+  <p class="credit">Made with &hearts; by Swati Biswas, 10th Agni</p>
+</footer>
+
+<script src="site.js"></script>
+<script src="event.js"></script>
+<dialog class="video" id="vid">
+  <button class="x" aria-label="Close video">&times;</button>
+  <video controls preload="none" playsinline>
+    <source src="Images/TAPS%20Sports%20Day%202025.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+</dialog>
+<script>
+  const dlg = document.getElementById('vid'), v = dlg.querySelector('video');
+  document.getElementById('watch').addEventListener('click', () => { dlg.showModal(); v.play(); });
+  const close = () => { v.pause(); dlg.close(); };
+  dlg.querySelector('.x').addEventListener('click', close);
+  dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+  dlg.addEventListener('close', () => v.pause());
+</script>
+</body>
+</html>

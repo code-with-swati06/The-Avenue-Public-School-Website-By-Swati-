@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events | The Avenue Public School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+  /* ---- Events page only ---- */
+  .page-hero{position:relative;min-height:70vh;display:flex;align-items:flex-end;color:#fff;background:radial-gradient(circle at 15% 30%,var(--sea) 0%,var(--ink) 65%);overflow:hidden}
+  .page-hero .t{position:relative;z-index:1;padding:8rem clamp(1rem,6vw,5rem) 4rem;max-width:62rem}
+  .page-hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(3.2rem,10vw,8rem);line-height:.95;letter-spacing:-.03em;overflow:hidden}
+  .page-hero h1 i{display:block;font-style:normal;transform:translateY(110%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+  .page-hero p{margin-top:1rem;font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.8rem);color:var(--marigold);opacity:0;animation:fade 1s .7s forwards}
+  /* confetti dots */
+  .dots{position:absolute;inset:0;pointer-events:none}
+  .dots b{position:absolute;border-radius:50%;background:var(--marigold);opacity:.7;animation:bob 6s ease-in-out infinite}
+  .dots b:nth-child(1){width:18px;height:18px;right:12%;top:22%}
+  .dots b:nth-child(2){width:10px;height:10px;right:24%;top:48%;animation-delay:-2s;background:var(--blush)}
+  .dots b:nth-child(3){width:28px;height:28px;right:8%;top:62%;animation-delay:-4s;background:transparent;border:2px solid var(--marigold)}
+  .dots b:nth-child(4){width:12px;height:12px;right:36%;top:30%;animation-delay:-1s;background:var(--sea)}
+  @keyframes bob{50%{transform:translateY(-22px)}}
+  @keyframes rise{to{transform:none}}
+  @keyframes fade{to{opacity:1}}
+
+  .list{max-width:1200px;margin:auto;padding:5rem clamp(1rem,5vw,3rem) 2rem}
+  .event{display:grid;grid-template-columns:1.2fr 1fr;gap:3.5rem;align-items:center;padding:2.5rem 0}
+  .event:nth-child(even){grid-template-columns:1fr 1.2fr}
+  .event:nth-child(even) .pic{order:2}
+  .pic{position:relative;display:block;min-height:400px;border-radius:28px;overflow:hidden;background:var(--sea);box-shadow:0 22px 50px rgba(13,43,51,.25)}
+  .pic .bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+  .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(13,43,51,.65),transparent 55%)}
+  .event:hover .bg{transform:scale(1.07)}
+  .pic .no{position:absolute;left:1.6rem;bottom:1rem;z-index:1;font-family:var(--serif);font-weight:800;font-size:5.5rem;line-height:1;color:var(--marigold)}
+  /* placeholder tint shows only if the photo is missing */
+  .e1 .bg{background-color:#1b6a78}.e2 .bg{background-color:#0f3f49}.e3 .bg{background-color:#2a7f6f}
+
+  .event h2{font-family:var(--serif);font-size:clamp(2rem,4vw,3.2rem);line-height:1.08;color:var(--ink)}
+  .event p{margin:1rem 0 1.8rem;max-width:42ch}
+  .btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--ink);color:#fff;padding:.85rem 1.7rem;border-radius:999px;font-weight:600;text-decoration:none;transition:background .25s,color .25s,transform .25s}
+  .btn span{transition:transform .25s}
+  .btn:hover{background:var(--marigold);color:var(--ink);transform:translateY(-3px)}
+  .btn:hover span{transform:translateX(5px)}
+
+  .next{max-width:1200px;margin:2rem auto 5rem;padding:0 clamp(1rem,5vw,3rem)}
+  .next a{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--ink);color:#fff;border-radius:22px;padding:2rem 2.2rem;text-decoration:none;font-family:var(--serif);font-size:1.6rem;transition:background .3s,color .3s}
+  .next a:hover{background:var(--marigold);color:var(--ink)}
+  .next small{display:block;font-family:var(--sans);font-size:.95rem;opacity:.8}
+
+  @media (max-width:860px){
+    .event,.event:nth-child(even){grid-template-columns:1fr;gap:1.6rem}
+    .event:nth-child(even) .pic{order:0}
+    .pic{min-height:280px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .page-hero h1 i,.page-hero p{transform:none;opacity:1}
+    .dots{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="index.html"><img src="Images/School%20logo.png" alt="School logo">T.A.P.S</a>
+  <button class="menu-btn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  <nav id="nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Aboutus.html">About Us</a></li>
+      <li><a href="OMAG.html">Mission and Goal</a></li>
+      <li><a href="AAA.html">Achievements</a></li>
+      <li><a href="events.html" aria-current="page">Events</a></li>
+      <li><a href="NCC.html">NCC</a></li>
+      <li><a href="Club.html">Clubs</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="dots" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+    <div class="t">
+      <h1><i>Events</i></h1>
+      <p>Where students build, present and compete.</p>
+    </div>
+  </section>
+
+  <section class="list">
+
+    <!-- PHOTO NOTE: change the url(...) in each style="" to the real photo from your old style6.css -->
+    <article class="event e1">
+      <a class="pic" href="Prayukti.html" aria-label="Prayukti">
+        <div class="bg" style="background-image:url('Images/P14.jpg')"></div>
+        <span class="no" aria-hidden="true">01</span>
+      </a>
+      <div>
+        <h2>Prayukti</h2>
+        <p>A fusion of robotics and science where students built and showcased innovative machines and experiments.</p>
+        <a href="Prayukti.html" class="btn">Show more <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </article>
+
+    <article class="event e2">
+      <a class="pic" href="St.html" aria-label="STEM Exhibition">
+        <div class="bg" style="background-image:url('Images/STEM\ 1.jpg')"></div>
+        <span class="no" aria-hidden="true">02</span>
+      </a>
+      <div>
+        <h2>STEM Exhibition</h2>
+        <p>A science exhibition where students presented working models, experiments and innovative project ideas.</p>
+        <a href="St.html" class="btn">Show more <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </article>
+
+    <article class="event e3">
+      <a class="pic" href="sports.html" aria-label="Sports Day">
+        <div class="bg" style="background-image:url('Images/SP\ 5.JPG')"></div>
+        <span class="no" aria-hidden="true">03</span>
+      </a>
+      <div>
+        <h2>Sports Day</h2>
+        <p>A day full of energy and excitement where students competed in various sports and athletic events.</p>
+        <a href="sports.html" class="btn">Show more <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </article>
+
+  </section>
+
+  <div class="next">
+    <a href="NCC.html"><span><small>Next</small>NCC</span><span aria-hidden="true">&rarr;</span></a>
+  </div>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <h2>Visit or write to us</h2>
+      <p>G-Pocket, Ganga Nagar<br>Meerut, Uttar Pradesh 250001</p>
+      <p style="margin-top:.8rem">Phone: 0121-4000771 / 772<br>Email: <a href="mailto:info@tapsmrt.in">info@tapsmrt.in</a></p>
+    </div>
+    <div>
+      <h2>Follow us</h2>
+      <p><a href="https://www.instagram.com/taps_theavenuepublicschool/" target="_blank" rel="noopener">Instagram: taps_theavenuepublicschool</a></p>
+      <p><a href="https://www.facebook.com/taps.mrt/" target="_blank" rel="noopener">Facebook: taps.mrt</a></p>
+    </div>
+  </div>
+  <p class="credit">Made with &hearts; by Swati Biswas, 10th Agni</p>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

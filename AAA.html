@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Achievements and Awards | The Avenue Public School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+  /* ---- Achievements page only ---- */
+  .page-hero{position:relative;min-height:70vh;display:flex;align-items:flex-end;color:#fff;background:radial-gradient(circle at 85% 20%,var(--sea) 0%,var(--ink) 65%);overflow:hidden}
+  .page-hero .ring{position:absolute;right:-120px;top:-120px;width:520px;height:520px;border-radius:50%;border:2px solid rgba(243,167,59,.45);animation:spin 40s linear infinite}
+  .page-hero .ring::after{content:"";position:absolute;inset:50px;border-radius:50%;border:2px dashed rgba(243,167,59,.3)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .page-hero div.t{position:relative;z-index:1;padding:8rem clamp(1rem,6vw,5rem) 4rem;max-width:62rem}
+  .page-hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(2.6rem,7vw,5.8rem);line-height:1.02;letter-spacing:-.02em;overflow:hidden}
+  .page-hero h1 i{display:block;font-style:normal;transform:translateY(110%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+  .page-hero h1 span{display:block;overflow:hidden}
+  .page-hero h1 span:nth-child(2) i{animation-delay:.15s;color:var(--marigold);font-weight:400;font-style:italic}
+  .page-hero p{margin-top:1.2rem;color:#cfe0de;max-width:34rem;opacity:0;animation:fade 1s .7s forwards}
+  .jump{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem;opacity:0;animation:fade 1s .9s forwards}
+  .jump a{padding:.55rem 1.2rem;border-radius:999px;border:1.5px solid var(--marigold);color:#fff;text-decoration:none;font-weight:500;transition:background .25s,color .25s}
+  .jump a:hover{background:var(--marigold);color:var(--ink)}
+  @keyframes rise{to{transform:none}}
+  @keyframes fade{to{opacity:1}}
+
+  section.part{max-width:1200px;margin:auto;padding:5rem clamp(1rem,5vw,3rem) 1rem;scroll-margin-top:60px}
+  .part h2{font-family:var(--serif);font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.1;color:var(--ink)}
+  .part .intro{margin:.6rem 0 2rem;max-width:40rem;color:var(--sea)}
+  .part h3{font-family:var(--serif);font-size:1.6rem;color:var(--ink);margin:3rem 0 1rem}
+
+  /* controls */
+  .controls{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;margin-bottom:1.8rem}
+  .seg,.filters{display:flex;flex-wrap:wrap;gap:.5rem}
+  .seg button,.filters button{font:inherit;font-weight:500;cursor:pointer;padding:.5rem 1.2rem;border-radius:999px;border:1.5px solid var(--sea);background:transparent;color:var(--sea);transition:background .2s,color .2s}
+  .seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .filters button[aria-pressed="true"]{background:var(--marigold);border-color:var(--marigold);color:var(--ink)}
+  .seg button:hover,.filters button:hover{background:var(--sea);color:#fff}
+
+  /* winner cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+  .card{background:#fff;border-radius:18px;padding:1.3rem 1.4rem;border-top:5px solid var(--sea);box-shadow:0 6px 20px rgba(13,43,51,.08);transition:transform .3s,box-shadow .3s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(13,43,51,.16)}
+  .card.top{background:var(--ink);color:#fff;border-top-color:var(--marigold)}
+  .card .rank{display:inline-block;font-weight:600;font-size:.88rem;background:var(--marigold);color:var(--ink);border-radius:999px;padding:.15rem .8rem;margin-bottom:.7rem}
+  .card h4{font-family:var(--serif);font-size:1.35rem;line-height:1.2}
+  .card .meta{font-size:.92rem;opacity:.8;margin-top:.2rem}
+  .card .award{margin-top:.8rem;font-weight:600}
+  .card .grade{font-size:.85rem;opacity:.7;margin-top:.2rem}
+  .card[hidden]{display:none}
+
+  /* photo strip */
+  .photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:2rem}
+  .photos img{width:100%;height:auto;border-radius:14px;box-shadow:0 8px 24px rgba(13,43,51,.18);transition:transform .4s}
+  .photos img:hover{transform:scale(1.02) rotate(-.6deg)}
+
+  /* olympiad toppers by class */
+  .classes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+  .cls{background:var(--ink);color:#fff;border-radius:22px;padding:1.4rem;position:relative;overflow:hidden}
+  .cls .n{font-family:var(--serif);font-size:5rem;font-weight:800;line-height:.9;color:rgba(243,167,59,.9)}
+  .cls small{display:block;margin:.3rem 0 .8rem;color:#b9d0cd}
+  .cls ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem}
+  .cls li{background:rgba(255,255,255,.12);padding:.2rem .8rem;border-radius:999px;font-size:.95rem}
+  .badge{display:inline-block;margin-top:1rem;font-size:.85rem;font-weight:600;color:var(--ink);background:var(--marigold);padding:.2rem .8rem;border-radius:999px}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+
+  .feature{display:flex;gap:2rem;align-items:center;background:var(--blush);color:var(--ink);border-radius:26px;padding:2rem 2.4rem;margin-top:1rem}
+  .feature .big{font-family:var(--serif);font-weight:800;font-size:clamp(4rem,10vw,7rem);line-height:.9;color:var(--sea)}
+  .feature h4{font-family:var(--serif);font-size:1.6rem}
+
+  /* slideshow */
+  .slides{position:relative;margin-top:2rem}
+  .track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px}
+  .track::-webkit-scrollbar{display:none}
+  .track img{height:400px;width:auto;max-width:none;scroll-snap-align:center;border-radius:14px;flex:none}
+  .arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:var(--marigold);color:var(--ink);font-size:1.4rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+  .arrow.l{left:10px}.arrow.r{right:10px}
+
+  /* sports profiles */
+  .player{display:grid;grid-template-columns:300px 1fr;gap:3rem;align-items:center;padding:2.5rem 0;border-top:2px solid rgba(20,80,92,.18)}
+  .player:nth-of-type(even){grid-template-columns:1fr 300px}
+  .player:nth-of-type(even) figure{order:2}
+  .player figure{border-radius:999px 999px 18px 18px;overflow:hidden;border:5px solid #fff;box-shadow:0 18px 40px rgba(13,43,51,.25);aspect-ratio:3/4}
+  .player img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .player:hover img{transform:scale(1.06)}
+  .player h4{font-family:var(--serif);font-size:2rem;color:var(--ink);line-height:1.1}
+  .player .role{display:inline-block;margin:.5rem 0 1rem;background:var(--ink);color:#fff;border-radius:999px;padding:.2rem 1rem;font-size:.9rem}
+  .player p{max-width:62ch}
+
+  @media (max-width:860px){
+    .two,.player,.player:nth-of-type(even){grid-template-columns:1fr}
+    .player:nth-of-type(even) figure{order:0}
+    .player figure{max-width:260px}
+    .feature{flex-direction:column;align-items:flex-start}
+    .track img{height:260px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .page-hero h1 i,.page-hero p,.jump{transform:none;opacity:1}
+    .page-hero .ring{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="index.html"><img src="Images/School%20logo.png" alt="School logo">T.A.P.S</a>
+  <button class="menu-btn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  <nav id="nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Aboutus.html">About Us</a></li>
+      <li><a href="OMAG.html">Mission and Goal</a></li>
+      <li><a href="AAA.html" aria-current="page">Achievements</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="NCC.html">NCC</a></li>
+      <li><a href="Club.html">Clubs</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="ring" aria-hidden="true"></div>
+    <div class="t">
+      <h1><span><i>Achievements</i></span><span><i>and Awards</i></span></h1>
+      <p>Trophies, medals and rankings won by the students of T.A.P.S.</p>
+      <div class="jump" aria-label="On this page">
+        <a href="#rangotsav">Rangotsav</a>
+        <a href="#olympiads">SOF Olympiads</a>
+        <a href="#sports">Sports</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RANGOTSAV ================= -->
+  <section class="part" id="rangotsav">
+    <h2>Rangotsav International</h2>
+    <p class="intro">Art competitions in sketching, greeting cards, collage and mask making.</p>
+
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Group">
+        <button type="button" data-group="seniors" aria-pressed="true">Seniors</button>
+        <button type="button" data-group="juniors" aria-pressed="false">Juniors</button>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Competition"></div>
+    </div>
+
+    <div class="cards" id="rangoCards"></div>
+    <div class="photos" id="rangoPhotos"></div>
+  </section>
+
+  <!-- ================= OLYMPIADS ================= -->
+  <section class="part" id="olympiads">
+    <h2>SOF Olympiads</h2>
+    <p class="intro">Science Olympiad Foundation results across classes 5 to 9.</p>
+
+    <h3>School Topper Medal Winners</h3>
+    <div class="classes" id="classes"></div>
+
+    <h3>Zonal Rank</h3>
+    <div class="feature">
+      <div class="big">19</div>
+      <div>
+        <h4>Virat Rathi, Class 5</h4>
+        <p>Zonal Rank 19. Gold Medal of Distinction and Certificate of Distinction.</p>
+      </div>
+    </div>
+
+    <div class="two">
+      <div>
+        <h3>Medal Winners: Maths</h3>
+        <div class="cards" id="maths" style="grid-template-columns:1fr"></div>
+      </div>
+      <div>
+        <h3>Medal Winners: Science</h3>
+        <div class="cards" id="science" style="grid-template-columns:1fr"></div>
+      </div>
+    </div>
+
+    <div class="photos">
+      <img src="Images/SOF%202%20(POSTER).jpg" alt="SOF Olympiad poster" loading="lazy">
+      <img src="Images/SOF%203%20(POSTER).jpg" alt="SOF Olympiad poster" loading="lazy">
+    </div>
+
+    <div class="slides">
+      <button class="arrow l" aria-label="Previous photo" data-dir="-1">&lsaquo;</button>
+      <div class="track" id="track">
+        <img src="Images/SOF%201.jpg" alt="SOF Olympiad winners" loading="lazy">
+        <img src="Images/SOF%204.jpg" alt="SOF Olympiad winners" loading="lazy">
+        <img src="Images/SOF%205.jpg" alt="SOF Olympiad winners" loading="lazy">
+        <img src="Images/SOF%206.jpg" alt="SOF Olympiad winners" loading="lazy">
+      </div>
+      <button class="arrow r" aria-label="Next photo" data-dir="1">&rsaquo;</button>
+    </div>
+  </section>
+
+  <!-- ================= SPORTS ================= -->
+  <section class="part" id="sports">
+    <h2>Sports Winners</h2>
+    <p class="intro">Footballers from T.A.P.S playing at state and national level.</p>
+
+    <article class="player">
+      <figure><img src="Images/Ujjaval%20Pradhan.jpg" alt="Ujjaval Pradhan" loading="lazy"></figure>
+      <div>
+        <h4>Ujjaval Pradhan</h4>
+        <span class="role">Goalkeeper &middot; Class 10 Akash</span>
+        <p>Ujjaval Pradhan, a dedicated and talented student from Class 10th Akash, has made a remarkable mark in the field of football as a skilled goalkeeper. With strong determination and consistent hard work, he has earned the opportunity to participate in the Indian League, popularly known as the I-League U-15, which highlights his growing presence in competitive football. His abilities on the field have not only brought him recognition at the league level but have also helped him achieve the honor of being both a national-level and state-level football player. Ujjaval’s journey reflects his passion for the sport, his discipline, and his commitment to improving his skills, making him an inspiring example for other young athletes who aspire to achieve success in football.</p>
+      </div>
+    </article>
+
+    <article class="player">
+      <figure><img src="Images/Maan%20Yadav.jpg" alt="Maan Yadav" loading="lazy"></figure>
+      <div>
+        <h4>Maan Yadav</h4>
+        <span class="role">Midfielder &middot; Class 10</span>
+        <p>Maan Yadav, a talented student of Class 10th, is a passionate and dedicated football player who plays as a midfielder. Known for his excellent control over the game and strong presence on the field, he has already achieved remarkable success at a young age. He has proudly participated in the prestigious I-League U-15, which showcases some of the best young football talents in the country. Along with this, Maan has earned recognition as both a national-level and state-level football player, highlighting his consistent performance and hard work. His journey reflects determination, discipline, and a deep love for the sport, making him an inspiring example for other young athletes who aspire to achieve success in football.</p>
+      </div>
+    </article>
+
+    <article class="player">
+      <figure><img src="Images/Aryan%20Singh.jpg" alt="Aryan Singh" loading="lazy"></figure>
+      <div>
+        <h4>Aryan Singh</h4>
+        <span class="role">Forward / Striker &middot; Class 12 Commerce</span>
+        <p>Aryan Singh, a dedicated student of Class 12th Commerce, is a talented and hardworking football player who plays in the forward/striker position. Known for his speed, sharp attacking skills, and goal-scoring ability, he has made a strong mark in the field of football at a young age. Aryan has proudly represented himself as both a national-level and state-level player, which reflects his consistent performance and commitment to the sport. In addition to this, he has also participated in the Delhi Youth League, where he showcased his skills against some of the best young players. His achievements highlight his determination, discipline, and passion for football, making him a role model for aspiring athletes.</p>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <h2>Visit or write to us</h2>
+      <p>G-Pocket, Ganga Nagar<br>Meerut, Uttar Pradesh 250001</p>
+      <p style="margin-top:.8rem">Phone: 0121-4000771 / 772<br>Email: <a href="mailto:info@tapsmrt.in">info@tapsmrt.in</a></p>
+    </div>
+    <div>
+      <h2>Follow us</h2>
+      <p><a href="https://www.instagram.com/taps_theavenuepublicschool/" target="_blank" rel="noopener">Instagram: taps_theavenuepublicschool</a></p>
+      <p><a href="https://www.facebook.com/taps.mrt/" target="_blank" rel="noopener">Facebook: taps.mrt</a></p>
+    </div>
+  </div>
+  <p class="credit">Made with &hearts; by Swati Biswas, 10th Agni</p>
+</footer>
+
+<script src="site.js"></script>
+<script>
+/* ---------- Data (edit names here; the page rebuilds itself) ---------- */
+// [name, class, competition, grade, rank, award]
+const seniors = [
+  ["Riya Hinswal","X Akash","Sketching","A++","1st Prize","Mini Projector with Trophy"],
+  ["Disha Shivach","X Akash","Greeting Card","A+","2nd Prize","Big Cricket Kit with Trophy"],
+  ["Yashi Malik","XI PCB","Greeting Card","A","4th Prize","Skateboard with Trophy"],
+  ["Avni","IX Prithvi","Sketching","A","The Eccentric Performer Award","Football with Trophy"],
+  ["Manvi Malik","XI Humanities","Collage Making","A","The Eccentric Performer Award","School Bag with Trophy"],
+  ["Vanshika Verma","X Jal","Sketching","B++","Trophy","Art Maestro Award"],
+  ["Gargi Singh","XII PCM","Sketching","B+","Creative Artist Award","Wooden Stand Frame with International Award"],
+  ["Aarti","XI PCB","Greeting Card","B+","Creative Artist Award","Wooden Stand Frame with International Award"],
+  ["Tulsi Verma","XII Commerce","Sketching","B+","Creative Artist Award","Wooden Stand Frame with International Award"],
+  ["Naina Verma","XII Commerce","Mask Making","B+","Medal","International Medal"],
+  ["Pallavi Kumari","XII Commerce","Sketching","B+","Medal","International Medal"],
+  ["Parimita Mahanta","IX Akash","Sketching","B+","Medal","International Medal"]
+];
+const juniors = [
+  ["Divya Chauhan","VI Agni","Greeting Card","A","The Eccentric Performer Award","School Bag with Trophy"],
+  ["Bhavi Nagar","VI Prithvi","Greeting Card","B++","Trophy","Art Maestro Award"],
+  ["Avni","VI Prithvi","Greeting Card","B++","Trophy","Art Maestro Award"],
+  ["Sanchi Tyagi","VIII Prithvi","Sketching","B++","Trophy","Art Maestro Award"],
+  ["Mishka Chittoriya","VIII Agni","Sketching","B++","Trophy","Art Maestro Award"],
+  ["Ruhi Dewangan","VI Agni","Greeting Card","B+","Medal","International Medal"],
+  ["Vedika Lakhera","VIII Prithvi","Sketching","B+","Medal","International Medal"],
+  ["Ishan Rajput","VII Prithvi","Sketching","B+","Medal","International Medal"],
+  ["Ritika Chauhan","VI Agni","Greeting Card","B+","Medal","International Medal"],
+  ["Aditya Sharma","VII Prithvi","Sketching","B+","Medal","International Medal"],
+  ["Anshika Panwar","VI Prithvi","Sketching","B+","Consolation Prize","Surprise Gift"],
+  ["Avantika","VI Akash","Greeting Card","B+","Consolation Prize","Surprise Gift"]
+];
+const toppers = {
+  5:["Aradhya","Akshaj","Avani Nagar"],
+  6:["Akshay Yadav","Devansh Kumar","Avyukt Rajvanshi"],
+  7:["Navya Bhardwaj","Shrishti Joshi","Aditi"],
+  8:["Tanish Pawar"],
+  9:["Shashwat Singh","Sparshi","Bhumika Singh"]
+};
+// [name, class, award, qualification]
+const maths = [
+  ["Prashant Giri",6,"Gold Medal"],["Arohi Rohila",7,"Gold Medal"],["Vansh Kumar",8,"Gold Medal"],
+  ["Shashwat Singh",9,"Gold Medal"],["Anirudh Agrawal",9,""],["Bhoomi Bisht",9,"Gold Medal"],["Vanshika",9,""]
+];
+const science = [["Akshay Yadav",6,"Gold Medal"],["Navya Bhardwaj",7,"Gold Medal"],["Shashwat Singh",9,"Gold Medal"]];
+const photoSets = {
+  seniors:["Rangotsav 1.png","Rangotsav 2.png","Rangotsav 3.png"],
+  juniors:["Rangotsav 4.png","Rangotsav 5.png","Rangotsav 6.png"]
+};
+
+/* ---------- Rangotsav cards ---------- */
+let group = "seniors", comp = "All";
+const cards = document.getElementById("rangoCards");
+const filters = document.getElementById("filters");
+const photos = document.getElementById("rangoPhotos");
+
+function renderRango(){
+  const list = group === "seniors" ? seniors : juniors;
+  const types = ["All", ...new Set(list.map(r => r[2]))];
+  if (!types.includes(comp)) comp = "All";
+  filters.innerHTML = types.map(t => `<button type="button" aria-pressed="${t===comp}">${t}</button>`).join("");
+  cards.innerHTML = list.filter(r => comp==="All" || r[2]===comp).map(r => {
+    const top = /^(1st|2nd|4th)/.test(r[4]);
+    return `<article class="card${top?' top':''}">
+      <span class="rank">${r[4]}</span>
+      <h4>${r[0]}</h4>
+      <div class="meta">${r[1]} &middot; ${r[2]} Competition</div>
+      <div class="award">${r[5]}</div>
+      <div class="grade">Grade ${r[3]}</div>
+    </article>`;
+  }).join("");
+  photos.innerHTML = photoSets[group].map(f => `<img src="Images/${encodeURI(f)}" alt="Rangotsav ${group} winners" loading="lazy">`).join("");
+}
+document.querySelector(".seg").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  group = b.dataset.group;
+  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  renderRango();
+});
+filters.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  comp = b.textContent; renderRango();
+});
+renderRango();
+
+/* ---------- Olympiads ---------- */
+document.getElementById("classes").innerHTML = Object.entries(toppers).map(([c,names]) =>
+  `<div class="cls"><div class="n">${c}</div><small>Class</small>
+   <ul>${names.map(n => `<li>${n}</li>`).join("")}</ul>
+   <span class="badge">Gold of Excellence</span></div>`).join("");
+
+const medalCard = r => `<article class="card"><h4>${r[0]}</h4>
+  <div class="meta">Class ${r[1]}</div>
+  <div class="award">${r[2] ? r[2] + " &middot; " : ""}2nd Level Qualified</div></article>`;
+document.getElementById("maths").innerHTML = maths.map(medalCard).join("");
+document.getElementById("science").innerHTML = science.map(medalCard).join("");
+
+/* ---------- Slideshow ---------- */
+const track = document.getElementById("track");
+document.querySelectorAll(".arrow").forEach(a => a.addEventListener("click", () =>
+  track.scrollBy({left: a.dataset.dir * track.clientWidth * 0.8, behavior:"smooth"})));
+</script>
+</body>
+</html>
