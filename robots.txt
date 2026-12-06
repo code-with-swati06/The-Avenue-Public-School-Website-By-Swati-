@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://theavenuepublicschoolwebsite.vercel.app/sitemap.xml
